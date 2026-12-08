@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Hotel data (rooms, reservations) lives in the browser's localStorage through `src/lib/hotel-store.ts` (`useHotel` + action functions); the user asked for local storage, so no Cloud tables. Why: one store keeps the guest pages and the admin dashboard in sync.
+- Pure booking rules (nights, total, availability, formatting) stay in `src/lib/hotel.ts` with tests in `src/test/hotel.test.ts`. Why: they are testable without the browser.
+- Room photos are chosen by room type in `src/lib/room-images.ts`, never stored in room data. Why: bundled asset URLs change between builds.
+- All user-facing copy is Indonesian; identifiers in the hotel domain use Indonesian names.

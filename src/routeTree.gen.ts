@@ -10,33 +10,79 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CekBookingRouteImport } from './routes/cek-booking'
+import { Route as KamarRouteImport } from './routes/kamar'
+import { Route as ReservasiKamarIdRouteImport } from './routes/reservasi.$kamarId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CekBookingRoute = CekBookingRouteImport.update({
+  id: '/cek-booking',
+  path: '/cek-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KamarRoute = KamarRouteImport.update({
+  id: '/kamar',
+  path: '/kamar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReservasiKamarIdRoute = ReservasiKamarIdRouteImport.update({
+  id: '/reservasi/$kamarId',
+  path: '/reservasi/$kamarId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cek-booking': typeof CekBookingRoute
+  '/kamar': typeof KamarRoute
+  '/reservasi/$kamarId': typeof ReservasiKamarIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cek-booking': typeof CekBookingRoute
+  '/kamar': typeof KamarRoute
+  '/reservasi/$kamarId': typeof ReservasiKamarIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/cek-booking': typeof CekBookingRoute
+  '/kamar': typeof KamarRoute
+  '/reservasi/$kamarId': typeof ReservasiKamarIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/admin' | '/cek-booking' | '/kamar' | '/reservasi/$kamarId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/admin' | '/cek-booking' | '/kamar' | '/reservasi/$kamarId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/cek-booking'
+    | '/kamar'
+    | '/reservasi/$kamarId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  CekBookingRoute: typeof CekBookingRoute
+  KamarRoute: typeof KamarRoute
+  ReservasiKamarIdRoute: typeof ReservasiKamarIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +94,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cek-booking': {
+      id: '/cek-booking'
+      path: '/cek-booking'
+      fullPath: '/cek-booking'
+      preLoaderRoute: typeof CekBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kamar': {
+      id: '/kamar'
+      path: '/kamar'
+      fullPath: '/kamar'
+      preLoaderRoute: typeof KamarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reservasi/$kamarId': {
+      id: '/reservasi/$kamarId'
+      path: '/reservasi/$kamarId'
+      fullPath: '/reservasi/$kamarId'
+      preLoaderRoute: typeof ReservasiKamarIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  CekBookingRoute: CekBookingRoute,
+  KamarRoute: KamarRoute,
+  ReservasiKamarIdRoute: ReservasiKamarIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
